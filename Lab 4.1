@@ -1,0 +1,160 @@
+#include <stdio.h> //Зробив Яценко Степан.Варіант 23
+#include <stdlib.h>
+
+double mean_value(const unsigned int *A, unsigned int Size);
+unsigned int find_min(const unsigned int *A, unsigned int Size);
+float find_max(const float *B, unsigned int Size);
+void fill_int_array(unsigned int *A, unsigned int Size);
+void fill_float_array(float *B, unsigned int Size);
+void print_int_array(const unsigned int *A, unsigned int Size);
+void print_float_array(const float *B, unsigned int Size);
+void clear_input_buffer(void);
+
+int main(void)
+{
+    unsigned int Size, again;
+    unsigned int *A;
+    float *B;
+    double average_value;
+    unsigned int min_value;
+    float max_value;
+
+    do
+    {
+        printf("Enter array size: ");
+        while (scanf("%u", &Size) != 1 || Size == 0)
+        {
+            clear_input_buffer();
+            printf("Error! Enter a positive integer: ");
+        }
+
+        A = (unsigned int *)malloc(Size * sizeof(unsigned int));
+        B = (float *)malloc(Size * sizeof(float));
+        if (A == NULL || B == NULL)
+        {
+            printf("Memory allocation error!\n");
+            free(A);
+            free(B);
+            return 1;
+        }
+
+        fill_int_array(A, Size);
+        fill_float_array(B, Size);
+
+        printf("\nArray A:\n");
+        print_int_array(A, Size);
+        printf("\nArray B:\n");
+        print_float_array(B, Size);
+
+        average_value = mean_value(A, Size);
+        min_value = find_min(A, Size);
+        max_value = find_max(B, Size);
+
+        printf("\nAverage value of A = %.4lf\n", average_value);
+        printf("Minimum value of A = %u\n", min_value);
+        printf("Maximum value of B = %.2f\n", max_value);
+
+        free(A);
+        free(B);
+
+        printf("\nRepeat? (1 - yes, 0 - no): ");
+        if (scanf("%u", &again) != 1)
+        {
+            clear_input_buffer();
+            again = 0;
+        }
+    } while (again == 1);
+
+    return 0;
+}
+
+double mean_value(const unsigned int *A, unsigned int Size)
+{
+    unsigned int j;
+    double sum = 0.0;
+
+    for (j = 0; j < Size; j++)
+    {
+        sum += A[j];
+    }
+    return sum / Size;
+}
+
+unsigned int find_min(const unsigned int *A, unsigned int Size)
+{
+    unsigned int j, m;
+
+    m = A[0];
+    for (j = 1; j < Size; j++)
+    {
+        if (A[j] < m)
+        {
+            m = A[j];
+        }
+    }
+    return m;
+}
+
+float find_max(const float *B, unsigned int Size)
+{
+    unsigned int j;
+    float m;
+
+    m = B[0];
+    for (j = 1; j < Size; j++)
+    {
+        if (B[j] > m)
+        {
+            m = B[j];
+        }
+    }
+    return m;
+}
+
+void fill_int_array(unsigned int *A, unsigned int Size)
+{
+    unsigned int j;
+
+    for (j = 0; j < Size; j++)
+    {
+        A[j] = Size - (j + 1);
+    }
+}
+
+void fill_float_array(float *B, unsigned int Size)
+{
+    unsigned int j;
+
+    for (j = 0; j < Size; j++)
+    {
+        B[j] = 5.0 * j + 5.0;
+    }
+}
+
+void print_int_array(const unsigned int *A, unsigned int Size)
+{
+    unsigned int j;
+
+    for (j = 0; j < Size; j++)
+    {
+        printf("A[%u] = %u\n", j, A[j]);
+    }
+}
+
+void print_float_array(const float *B, unsigned int Size)
+{
+    unsigned int j;
+
+    for (j = 0; j < Size; j++)
+    {
+        printf("B[%u] = %.2f\n", j, B[j]);
+    }
+}
+
+void clear_input_buffer(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
+    }
+}
